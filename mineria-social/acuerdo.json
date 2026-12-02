@@ -1,0 +1,77 @@
+{
+  "total": 50,
+  "clases": [
+    "incidencia",
+    "mejora",
+    "ayuda",
+    "debate"
+  ],
+  "regla": {
+    "bug": "incidencia",
+    "feature-request": "mejora",
+    "support": "ayuda",
+    "discussion": "debate"
+  },
+  "recuento_referencia": {
+    "incidencia": 12,
+    "mejora": 14,
+    "ayuda": 13,
+    "debate": 11
+  },
+  "casos_pareados": 45,
+  "cobertura": 0.9,
+  "coincidencias": 40,
+  "discrepancias": 5,
+  "acuerdo_observado_pareado": 0.8888888888888888,
+  "acuerdo_esperado_pareado": 0.25382716049382714,
+  "kappa_cohen_pareada": 0.8510919920582396,
+  "matriz_referencia_filas_regla_columnas": {
+    "incidencia": {
+      "incidencia": 9,
+      "mejora": 1,
+      "ayuda": 0,
+      "debate": 0
+    },
+    "mejora": {
+      "incidencia": 0,
+      "mejora": 13,
+      "ayuda": 1,
+      "debate": 0
+    },
+    "ayuda": {
+      "incidencia": 0,
+      "mejora": 0,
+      "ayuda": 9,
+      "debate": 3
+    },
+    "debate": {
+      "incidencia": 0,
+      "mejora": 0,
+      "ayuda": 0,
+      "debate": 9
+    }
+  },
+  "abstenciones": {
+    "sin_etiqueta_de_intencion": 0,
+    "etiquetas_de_intencion_en_conflicto": 5
+  },
+  "abstenciones_por_clase_de_referencia": {
+    "incidencia": {
+      "sin_etiqueta_de_intencion": 0,
+      "etiquetas_de_intencion_en_conflicto": 2
+    },
+    "mejora": {
+      "sin_etiqueta_de_intencion": 0,
+      "etiquetas_de_intencion_en_conflicto": 0
+    },
+    "ayuda": {
+      "sin_etiqueta_de_intencion": 0,
+      "etiquetas_de_intencion_en_conflicto": 1
+    },
+    "debate": {
+      "sin_etiqueta_de_intencion": 0,
+      "etiquetas_de_intencion_en_conflicto": 2
+    }
+  },
+  "referencia_sha256": "6217f964ced3a398fe756dbf5cb74328875cf98827adf05fc27ac2f6210937d1"
+}
