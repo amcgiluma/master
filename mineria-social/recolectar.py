@@ -213,7 +213,7 @@ def candidate(item, origin, seen_ids, seen_text):
     }, None
 
 
-def collect(args, excluded):
+def collect(args, excluded, original=None):
     queries, admitted, discarded = [], [], []
     seen_ids, seen_text = set(), set()
     overlaps = Counter()
@@ -238,6 +238,11 @@ def collect(args, excluded):
                     if post_id in excluded:
                         overlaps[tag] += 1
                         continue
+                    if original is not None:
+                        original.write(json.dumps({
+                            "consulta": origin["query"], "fecha_utc": origin["captured_at"],
+                            "publicacion": item,
+                        }, ensure_ascii=False) + "\n")
                     eligible.append(item)
                 try:
                     complete_licenses(eligible, queries, tag, args)
@@ -289,6 +294,8 @@ def main():
     parser.add_argument("--paginas", type=int, default=25, choices=range(1, 26), metavar="1..25")
     parser.add_argument("--reserva-cuota", type=int, default=5)
     parser.add_argument("--espera-maxima", type=int, default=120, help="Segundos máximos de backoff asumibles")
+    parser.add_argument("--guardar-original", action="store_true",
+                        help="Conservar el resultado original de cada consulta fuera de la referencia")
     args = parser.parse_args()
     if not FIRST_DATE <= args.desde < args.hasta <= datetime.now(timezone.utc).date():
         parser.error("Indica un tramo cerrado, posterior o igual al 02/05/2018.")
@@ -301,10 +308,14 @@ def main():
     except (OSError, KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
 
-    admitted, discarded, summary = collect(args, excluded)
     args.salida.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.salida.parent) as temp:
         stage = Path(temp)
+        if args.guardar_original:
+            with (stage / "original.jsonl").open("w", encoding="utf-8") as original:
+                admitted, discarded, summary = collect(args, excluded, original)
+        else:
+            admitted, discarded, summary = collect(args, excluded)
         write_jsonl(stage / "muestra.jsonl", admitted)
         write_jsonl(stage / "descartes.jsonl", discarded)
         (stage / "recuento.json").write_text(
