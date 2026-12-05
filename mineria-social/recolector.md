@@ -28,3 +28,13 @@ PYTHONPATH=mineria-social/T2/acuerdo uv run --no-project \
 En el repositorio público, usa `python mineria-social/filtrar.py` en el mismo comando sin `PYTHONPATH`. Cada tramo contiene `muestra.jsonl`, `descartes.jsonl` y `recuento.json`. Si se guardaron las filas de la API, el filtro también las coteja con las decisiones. La salida contiene los candidatos con su HTML, las filas filtradas con texto y atribución, los motivos de exclusión y los recuentos por clase y ventana.
 
 El filtro exige al menos 18 palabras de prosa, excluye citas de 25 palabras o más cuya procedencia requiere revisión y comprueba señales de contexto insuficiente, pertinencia, publicidad y datos personales. Detecta inglés con `langdetect` y semilla fija. Compara los cuerpos normalizados con la referencia y con las filas ya admitidas y excluye similitudes del 93 % o más según Indel normalizado. La etiqueta de intención procede de la regla del piloto. La auditoría por muestra revisa errores de los filtros de contenido antes de crear las particiones.
+
+## Preparar el corpus final
+
+```bash
+python3 mineria-social/particionar.py --filtrado ruta/filtrado.jsonl \
+  --referencia ruta/referencia.jsonl --sha256 HASH_DE_LA_REFERENCIA \
+  --exclusiones ruta/exclusiones.csv --semilla 20261205 --salida ruta/particiones
+```
+
+El CSV de auditoría contiene las columnas `id` y `motivo`. El script guarda el filtrado auditado, las dos particiones y sus recuentos por clase y ventana. El 20 % de evaluación se redondea al entero más cercano y se reparte por clase con el método de restos mayores. La semilla fija el orden aleatorio dentro de las clases y de cada partición.
