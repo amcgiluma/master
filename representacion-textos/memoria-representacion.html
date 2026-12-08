@@ -5,73 +5,197 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tarea 2 · Representación de textos</title>
   <style>
-    :root { color: #202631; background: #fff; font: 16px/1.55 system-ui, sans-serif; }
-    body { max-width: 46rem; padding: 0 1rem; margin: 2.5rem auto; }
-    h1, h2 { line-height: 1.2; }
-    h1 { margin-bottom: 1rem; }
-    h2 { font-size: 1.25rem; margin: 1.8rem 0 .5rem; }
-    p { margin: .55rem 0 1rem; }
-    a { color: #234e82; }
-    code { overflow-wrap: anywhere; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-variant-numeric: tabular-nums; }
-    caption { text-align: left; font-weight: 600; margin-bottom: .35rem; }
-    th, td { padding: .35rem .5rem; border-bottom: 1px solid #c9cfd8; text-align: left; }
-    td.number { text-align: right; }
+    :root {
+      color: #1f242d;
+      background: #ffffff;
+      font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      max-width: 48rem;
+      padding: 0 1.25rem;
+      margin: 2.5rem auto 3.5rem;
+    }
+    header {
+      border-bottom: 1px solid #d5dce4;
+      padding-bottom: 1rem;
+      margin-bottom: 1.6rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin: 0 0 .35rem;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      margin: 0;
+      color: #525d6d;
+      font-size: .95rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin: 2rem 0 .6rem;
+      color: #152232;
+    }
+    p {
+      margin: .55rem 0 1rem;
+    }
+    a {
+      color: #1d4e89;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    code {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: .88em;
+      background: #f2f4f7;
+      padding: .08em .3em;
+      border-radius: 3px;
+      overflow-wrap: anywhere;
+    }
+    var {
+      font-style: italic;
+    }
+    .table-scroll {
+      overflow-x: auto;
+      margin: 1.15rem 0 1.25rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .94rem;
+      font-variant-numeric: tabular-nums;
+    }
+    caption {
+      text-align: left;
+      font-weight: 600;
+      color: #2b3442;
+      margin-bottom: .45rem;
+    }
+    thead th {
+      background: #f4f6f9;
+      border-top: 1px solid #c9cfd8;
+      border-bottom: 1px solid #b5beca;
+    }
+    th, td {
+      padding: .45rem .6rem;
+      border-bottom: 1px solid #dde2e9;
+      text-align: left;
+      vertical-align: top;
+    }
+    tbody th {
+      font-weight: 500;
+    }
+    th.number, td.number {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .table-scroll table code {
+      white-space: nowrap;
+      overflow-wrap: normal;
+    }
     @media print {
-      :root { font-size: 11pt; }
-      body { margin: 0 auto; }
+      :root { font-size: 10.5pt; }
+      body { margin: 0 auto; max-width: none; }
       h2 { break-after: avoid; }
       .table-scroll { overflow: visible; break-inside: avoid; }
+      code { background: transparent; padding: 0; }
     }
   </style>
 </head>
 <body>
 <main>
-  <h1>Tarea 2 · Representación de textos</h1>
-  <p>Se generaron cuatro representaciones de los mismos 805 mensajes, procedentes de siete grupos del corpus 20 Newsgroups. Cada matriz conserva una fila por mensaje para poder comparar después las representaciones en una tarea de agrupamiento temático.</p>
+  <header>
+    <h1>Tarea 2. Representación de textos</h1>
+  </header>
 
-  <h2>Preparación del corpus</h2>
-  <p>Un script de Python leyó cada mensaje como bytes y buscó la primera línea en blanco, incluidos los separadores con espacios o tabuladores. Antes de cortar, comprobó que el prefijo tuviera nombres de campo seguidos de dos puntos o líneas indentadas de continuación. Se conservó el cuerpo sin cambios, incluida la firma. Las firmas tienen formas distintas y retirarlas con una regla general podía eliminar parte del mensaje. El grupo temático se descartó junto con la cabecera. Para ordenar los documentos se usó solo su identificador numérico.</p>
-  <p>En ambos modelos se decodificó el cuerpo como UTF-8. Se sustituyó por un espacio cada uno de los tres bytes inválidos de un mensaje para evitar unir fragmentos. Se separaron las cadenas por espacios en blanco, se convirtieron a minúsculas y se normalizaron a Unicode NFC. Se unificó el apóstrofo tipográfico con el recto, se retiraron los signos y otros caracteres no alfanuméricos de los extremos y se conservaron las formas alfabéticas, con apóstrofos o guiones internos cuando unen fragmentos alfabéticos. Se eliminaron las palabras vacías inglesas de <code>ENGLISH_STOP_WORDS</code> de scikit-learn.</p>
+  <p>Esta memoria recoge la construcción y el análisis de cuatro representaciones vectoriales para los <strong>805 mensajes</strong> del subconjunto de <em>20 Newsgroups</em> (procedentes de siete grupos temáticos): dos del modelo del espacio vectorial (<code>TF</code> y <code>TF-IDF</code>) y dos del modelo semántico vectorial basadas en <em>embeddings</em> preentrenados (media simple y media ponderada por TF-IDF). Las cuatro matrices comparten exactamente el mismo orden de filas, fijado por el identificador numérico de cada mensaje, para poder compararlas después en la tarea de agrupamiento temático.</p>
 
-  <h2>Espacio vectorial con TF y TF-IDF</h2>
-  <p>Se aplicó el truncador Porter de NLTK, en modo <code>NLTK_EXTENSIONS</code>, para reunir variantes morfológicas en una misma columna. Se conservaron las formas truncadas que aparecían en al menos dos documentos. Esta frecuencia mínima evita dedicar columnas a rasgos exclusivos de un mensaje y se calcula sin usar las categorías. Se pasó de 36.571 cadenas distintas tras la separación inicial a 11.552 formas truncadas distintas tras el preprocesamiento y a 5.875 tras la selección. Las columnas siguen el mismo orden lexicográfico en TF y TF-IDF.</p>
-  <p>TF contiene el número de ocurrencias de cada forma truncada en el documento. Para TF-IDF, <code>TfidfTransformer</code> de scikit-learn multiplicó cada recuento por el IDF suavizado, <var>idf</var>(<var>t</var>) = 1 + ln[(1 + 805) / (1 + <var>df</var>(<var>t</var>))], donde <var>df</var>(<var>t</var>) cuenta los documentos que contienen el término. Después normalizó cada fila no nula con la norma L2. El IDF reduce el peso relativo de los términos que aparecen en muchos documentos. La normalización evita que la magnitud del vector dependa directamente de la longitud del mensaje.</p>
+  <h2>1. Limpieza inicial y preprocesamiento común</h2>
+  <p>En los mensajes de Usenet, la cabecera ocupa el bloque inicial de líneas (pares <code>Campo: valor</code> y sus líneas continuadas con sangría) hasta la primera línea en blanco. Un script en Python (<code>quitar_cabeceras.py</code>) verifica esa estructura al comienzo de cada fichero y descarta todo el bloque hasta ese separador, eliminando también el campo <code>Newsgroups</code> que revela el grupo temático. De este modo, ninguna fase posterior tiene acceso a la etiqueta de clase.</p>
+  <p>Respecto a las firmas, optamos por conservar el cuerpo íntegro. Al inspeccionar la colección se comprueba que muchas firmas carecen del separador estándar <code>-- </code> y adoptan formatos muy dispares; aplicar una regla general para cortarlas supondría arriesgarse a borrar parte del mensaje real.</p>
+  <p>El procesamiento se realizó en Python con <code>NLTK</code>, <code>scikit-learn</code>, <code>SciPy</code> y <code>NumPy</code>. Al decodificar los cuerpos en UTF-8, aparecieron tres bytes inválidos en un único documento (<code>101596</code>), que sustituimos por espacios para no fusionar palabras contiguas. A partir de ahí, ambos modelos comparten el mismo flujo de limpieza: tokenización por espacios en blanco, conversión a minúsculas, normalización Unicode (NFC), unificación del apóstrofo tipográfico con el recto, retirada de signos no alfanuméricos en los extremos de cada token, filtrado para conservar solo palabras alfabéticas (admitiendo apóstrofos o guiones internos entre letras) y eliminación de palabras vacías inglesas mediante <code>ENGLISH_STOP_WORDS</code> de <code>scikit-learn</code>.</p>
 
-  <h2>Representación mediante embeddings</h2>
-  <p>Se usó GloVe 2024 Wikipedia + Gigaword 5, un modelo preentrenado en inglés con formas en minúsculas y 50 componentes por palabra. Su vocabulario es adecuado para mensajes en inglés y la dimensión elegida permite guardar cada documento en un vector compacto. Python recorrió el archivo comprimido por líneas y cargó en NumPy solo los vectores utilizados. Stanford distribuye los vectores bajo licencia PDDL 1.0. <a href="https://github.com/stanfordnlp/GloVe#download-pre-trained-word-vectors">Modelo preentrenado y licencia</a>.</p>
-  <p>Se conservaron las formas flexionadas al buscar en GloVe. El truncamiento puede producir raíces ausentes del vocabulario y la lematización puede sustituir una forma que ya tiene vector por otra con una representación distinta. Para calcular los pesos se usó el vocabulario de formas sin truncar y se omitió el umbral de frecuencia mínima. Así se pudieron incorporar términos representables aunque solo aparecieran en un documento.</p>
-  <p>La media simple sumó los vectores de todas las ocurrencias cubiertas, incluidas las repetidas, y dividió por el número de dichas ocurrencias. La media ponderada multiplicó el vector de cada forma cubierta por su TF × IDF suavizado y dividió la suma vectorial por la suma de los pesos. En este caso <var>df</var> se calculó sobre las formas sin truncar en los 805 cuerpos. Ambas medias excluyeron las palabras fuera del vocabulario de GloVe, también llamadas OOV. Cuando un documento carece de términos representables, se guarda un vector nulo. Solo ocurrió en el documento <code>51541</code>, cuyo cuerpo estaba en blanco y cuya fila en TF y TF-IDF también quedó a cero. Mantener esa fila conserva la correspondencia entre documentos y representaciones.</p>
+  <h2>2. Modelo del espacio vectorial: TF y TF-IDF</h2>
+  <p>En el espacio vectorial conviene agrupar las variantes morfológicas bajo una misma raíz para evitar dispersión innecesaria. Aplicamos el truncador (<em>stemmer</em>) de Porter de NLTK en su modo estándar (<code>NLTK_EXTENSIONS</code>) y, como método no supervisado de selección de rasgos, fijamos una <strong>frecuencia documental mínima de 2</strong> (<var>df</var> ≥ 2). Al no depender de las categorías, este filtro respeta el carácter no supervisado del problema y elimina erratas y términos aislados que aparecen en un único mensaje, reduciendo casi a la mitad el vocabulario preprocesado.</p>
 
   <div class="table-scroll" tabindex="0">
   <table>
-    <caption>Cobertura de GloVe tras el preprocesamiento</caption>
-    <thead><tr><th scope="col">Unidad</th><th scope="col">Total</th><th scope="col">Cubiertas</th><th scope="col">OOV</th></tr></thead>
+    <caption>Evolución del vocabulario en el espacio vectorial (805 documentos)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Etapa</th>
+        <th scope="col" class="number">Términos distintos</th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><th scope="row">Formas distintas</th><td class="number">15.866</td><td class="number">13.943 (87,88 %)</td><td class="number">1.923 (12,12 %)</td></tr>
-      <tr><th scope="row">Ocurrencias</th><td class="number">98.091</td><td class="number">92.340 (94,14 %)</td><td class="number">5.751 (5,86 %)</td></tr>
+      <tr><th scope="row">Vocabulario inicial (separación por espacios en blanco)</th><td class="number">36.571</td></tr>
+      <tr><th scope="row">Tras limpieza, palabras vacías y truncado de Porter</th><td class="number">11.552</td></tr>
+      <tr><th scope="row">Tras selección no supervisada de rasgos (<var>df</var> ≥ 2)</th><td class="number">5.875</td></tr>
     </tbody>
   </table>
   </div>
 
-  <h2>Matrices y formato de reutilización</h2>
+  <p>Las dos matrices léxicas comparten exactamente las mismas 5.875 columnas ordenadas lexicográficamente. La matriz <code>TF</code> almacena la frecuencia absoluta de cada raíz en cada documento. Sobre ella, <code>TfidfTransformer</code> de <code>scikit-learn</code> calcula <code>TF-IDF</code> multiplicando cada recuento por el IDF suavizado, <var>idf</var>(<var>t</var>) = 1 + ln[(1 + 805) / (1 + <var>df</var>(<var>t</var>))], y normalizando cada fila no nula con la norma L2. El factor IDF atenúa los términos presentes en muchos mensajes frente a los más discriminativos, mientras que la normalización L2 evita que los textos largos dominen la magnitud del vector.</p>
+
+  <h2>3. Modelo semántico vectorial con embeddings</h2>
+  <p>Partimos del modelo preentrenado <strong>GloVe 2024 Wikipedia + Gigaword 5</strong> en inglés, en su variante en minúsculas de <strong>50 dimensiones</strong> (distribuido por Stanford bajo licencia PDDL 1.0; <a href="https://github.com/stanfordnlp/GloVe#download-pre-trained-word-vectors">descarga y documentación</a>). La dimensión 50 ofrece un compromiso razonable entre capacidad semántica y tamaño compacto para el agrupamiento posterior. Para evitar cargar el diccionario completo en memoria, el script recorre el archivo comprimido línea a línea y guarda en NumPy únicamente los vectores presentes en nuestro corpus.</p>
+  <p>A diferencia del espacio vectorial, en este modelo <strong>no aplicamos truncado ni lematización</strong>. El truncado produce raíces artificiales ausentes del diccionario de GloVe, lo que dispararía el porcentaje de palabras fuera de vocabulario (OOV); la lematización, por su parte, puede sustituir una forma flexionada que sí posee vector propio por su lema, alterando su representación sin necesidad. Por coherencia con esta decisión, los pesos TF-IDF utilizados en la media ponderada se calcularon sobre el vocabulario preprocesado sin truncar (15.866 formas distintas) y sin el umbral <var>df</var> ≥ 2, aprovechando así cualquier palabra cubierta por GloVe aunque solo aparezca en un mensaje.</p>
+  <p>Para pasar de los vectores de palabra a la representación de cada documento generamos los dos <em>baselines</em> pedidos. La <strong>media simple</strong> promedia los vectores de todas las ocurrencias cubiertas por GloVe en el mensaje, incluidas las repeticiones. La <strong>media ponderada por TF-IDF</strong> multiplica el vector de cada forma cubierta por su peso <var>tf</var> × <var>idf</var> suavizado (con <var>df</var> medido sobre los 805 cuerpos sin truncar) y divide la suma vectorial entre la suma de esos pesos. En ambos casos se omiten las palabras OOV; si un documento carece de términos representables, recibe un vector nulo de 50 ceros para conservar la alineación de filas. Esto solo sucede en el documento <code>51541</code>, cuyo cuerpo queda en blanco tras retirar la cabecera y que también presenta fila nula en <code>TF</code> y <code>TF-IDF</code>.</p>
+
   <div class="table-scroll" tabindex="0">
   <table>
-    <caption>Dimensiones de los cuatro archivos</caption>
-    <thead><tr><th scope="col">Archivo</th><th scope="col">Documentos × rasgos</th><th scope="col">Tipo de dato</th><th scope="col">Ceros</th></tr></thead>
+    <caption>Cobertura y palabras fuera de vocabulario (OOV) en GloVe (dimensión = 50)</caption>
+    <thead>
+      <tr>
+        <th scope="col">Unidad tras el preprocesamiento</th>
+        <th scope="col" class="number">Total</th>
+        <th scope="col" class="number">Cubiertas</th>
+        <th scope="col" class="number">Fuera de vocabulario (OOV)</th>
+      </tr>
+    </thead>
     <tbody>
-      <tr><th scope="row"><code>tf.npz</code></th><td class="number">805 × 5.875</td><td><code>int32</code></td><td class="number">98,7754 %</td></tr>
-      <tr><th scope="row"><code>tf-idf.npz</code></th><td class="number">805 × 5.875</td><td><code>float64</code></td><td class="number">98,7754 %</td></tr>
-      <tr><th scope="row"><code>embeddings-media.npz</code></th><td class="number">805 × 50</td><td><code>float32</code></td><td>—</td></tr>
-      <tr><th scope="row"><code>embeddings-tf-idf.npz</code></th><td class="number">805 × 50</td><td><code>float32</code></td><td>—</td></tr>
+      <tr>
+        <th scope="row">Formas distintas</th>
+        <td class="number">15.866</td>
+        <td class="number">13.943 (87,88 %)</td>
+        <td class="number">1.923 (12,12 %)</td>
+      </tr>
+      <tr>
+        <th scope="row">Ocurrencias</th>
+        <td class="number">98.091</td>
+        <td class="number">92.340 (94,14 %)</td>
+        <td class="number">5.751 (5,86 %)</td>
+      </tr>
     </tbody>
   </table>
   </div>
-  <p>Cada matriz léxica tiene 57.918 valores no nulos entre 4.729.375 celdas. Por su dispersión, ambas se guardaron en formato CSR comprimido, que almacena los valores no nulos y sus índices sin materializar los ceros. Se cargan con <code>scipy.sparse.load_npz</code>. Los embeddings se guardaron como matrices densas <code>float32</code> en archivos NumPy comprimidos. Se abren con <code>numpy.load(ruta, allow_pickle=False)</code> y sus claves son <code>vectores</code> y <code>documentos</code>. El formato binario conserva dimensiones y tipos en la recarga. <code>documentos.json</code> fija el orden de las filas en las cuatro matrices y <code>vocabulario.json</code> identifica las columnas de las dos matrices léxicas.</p>
 
-  <h2>Conclusiones</h2>
-  <p>TF y TF-IDF comparten vocabulario, filas y posiciones no nulas. La comparación entre ambas permite estudiar el efecto del pesado TF-IDF con normalización sin cambiar los rasgos. Las medias GloVe reducen cada documento a 50 componentes y pierden el orden de las palabras. La cobertura es mayor por ocurrencias que por formas distintas, señal de que las formas desconocidas se repiten menos en este corpus. La media ponderada da más influencia a las palabras representables con un peso TF-IDF alto. El efecto de estas decisiones sobre el agrupamiento queda por medir en la tarea posterior.</p>
+  <h2>4. Ficheros generados y formato de reutilización</h2>
+  <div class="table-scroll" tabindex="0">
+  <table>
+    <caption>Resumen de las cuatro matrices entregadas</caption>
+    <thead>
+      <tr>
+        <th scope="col">Archivo</th>
+        <th scope="col" class="number">Dimensiones</th>
+        <th scope="col">Tipo</th>
+        <th scope="col" class="number">Porcentaje de ceros</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><code>tf.npz</code></th><td class="number">805 × 5.875</td><td><code>int32</code> (CSR)</td><td class="number">98,78 %</td></tr>
+      <tr><th scope="row"><code>tf-idf.npz</code></th><td class="number">805 × 5.875</td><td><code>float64</code> (CSR)</td><td class="number">98,78 %</td></tr>
+      <tr><th scope="row"><code>embeddings-media.npz</code></th><td class="number">805 × 50</td><td><code>float32</code> (densa)</td><td class="number">—</td></tr>
+      <tr><th scope="row"><code>embeddings-tf-idf.npz</code></th><td class="number">805 × 50</td><td><code>float32</code> (densa)</td><td class="number">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Las dos matrices léxicas contienen exactamente 57.918 entradas no nulas sobre 4.729.375 celdas (98,7754 % de ceros). Ante esa dispersión, guardarlas en formato binario <strong>CSR comprimido</strong> (<code>scipy.sparse.save_npz</code> / <code>load_npz</code>) evita almacenar ceros, reduce de forma drástica el espacio en disco y permite pasarlas directamente a los algoritmos de agrupamiento de <code>scikit-learn</code>. Los dos archivos de <em>embeddings</em>, en cambio, son matrices densas de tamaño reducido (805 × 50) y se guardaron en formato NumPy comprimido (<code>.npz</code>) con precisión <code>float32</code>; se cargan con <code>numpy.load(ruta, allow_pickle=False)</code> y contienen las claves <code>vectores</code> y <code>documentos</code>. Como apoyo para la reutilización, el paquete incluye también <code>documentos.json</code> (el orden común de las 805 filas) y <code>vocabulario.json</code> (el índice de las 5.875 columnas léxicas).</p>
+
+  <h2>5. Conclusiones</h2>
+  <p>Contar con cuatro representaciones alineadas fila a fila sobre los mismos 805 mensajes permite comparar de forma limpia dos enfoques complementarios. En el espacio vectorial, <code>TF</code> y <code>TF-IDF</code> comparten el mismo vocabulario de 5.875 raíces y la misma estructura dispersa (98,78 % de ceros), de modo que cualquier diferencia en el agrupamiento posterior reflejará directamente el efecto del pesado global y la normalización L2.</p>
+  <p>Las representaciones con GloVe condensan cada documento en 50 dimensiones densas y permiten acercar mensajes que tratan el mismo tema con vocabulario distinto, a costa de perder el orden de las palabras y depender del vocabulario preentrenado. Que la cobertura por ocurrencias (94,14 %) supere claramente a la cobertura por formas distintas (87,88 %) se explica por dos factores medidos en el corpus: 1.383 de las 1.923 formas OOV solo aparecen una vez, y las ocurrencias OOV más frecuentes son contracciones con apóstrofo (<em>don't</em>, <em>i'm</em>, <em>it's</em>) que nuestro tokenizador por espacios conserva unidas pero GloVe divide al entrenar, y que apenas aportan carga temática. En principio, la media ponderada por TF-IDF debería atenuar el ruido de palabras frecuentes poco discriminativas frente a la media simple; comprobar cuál de las cuatro representaciones separa mejor los siete grupos quedará para la evaluación experimental del <em>clustering</em>.</p>
 </main>
 </body>
 </html>
