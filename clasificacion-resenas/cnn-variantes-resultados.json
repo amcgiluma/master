@@ -1,0 +1,1820 @@
+{
+  "split": {
+    "fit": 6400,
+    "validation": 1600,
+    "reserved_test": 2000,
+    "seed": 42,
+    "test_opened": false,
+    "test_evaluated": false
+  },
+  "reference_reproduced": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "runs": [
+    {
+      "name": "base",
+      "change": "Referencia",
+      "config": {
+        "seed": 42,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 646409,
+      "trainable_params": 646409,
+      "fit_seconds": 15.017132072942331,
+      "validation_seconds": 0.43003200099337846,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.516406238079071,
+          "loss": 0.6929569840431213,
+          "val_accuracy": 0.5849999785423279,
+          "val_loss": 0.6894052624702454
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.7821875214576721,
+          "loss": 0.581440269947052,
+          "val_accuracy": 0.8174999952316284,
+          "val_loss": 0.42236435413360596
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9125000238418579,
+          "loss": 0.24567019939422607,
+          "val_accuracy": 0.8631250262260437,
+          "val_loss": 0.33495670557022095
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9739062786102295,
+          "loss": 0.09565845131874084,
+          "val_accuracy": 0.859375,
+          "val_loss": 0.35673683881759644
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9937499761581421,
+          "loss": 0.03933468833565712,
+          "val_accuracy": 0.8581249713897705,
+          "val_loss": 0.39940816164016724
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9984375238418579,
+          "loss": 0.01784762740135193,
+          "val_accuracy": 0.8543750047683716,
+          "val_loss": 0.44792139530181885
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8543750047683716,
+        "loss": 0.44792139530181885,
+        "f1_macro": 0.8542697440456017
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "base",
+      "change": "Referencia",
+      "config": {
+        "seed": 43,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 646409,
+      "trainable_params": 646409,
+      "fit_seconds": 14.377913812058978,
+      "validation_seconds": 0.4218714809976518,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5114062428474426,
+          "loss": 0.691377580165863,
+          "val_accuracy": 0.659375011920929,
+          "val_loss": 0.6813344359397888
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8174999952316284,
+          "loss": 0.5069373250007629,
+          "val_accuracy": 0.8418750166893005,
+          "val_loss": 0.36372601985931396
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9315624833106995,
+          "loss": 0.19497542083263397,
+          "val_accuracy": 0.8587499856948853,
+          "val_loss": 0.33793938159942627
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9821875095367432,
+          "loss": 0.07776544243097305,
+          "val_accuracy": 0.8556249737739563,
+          "val_loss": 0.37151625752449036
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9954687356948853,
+          "loss": 0.03300836682319641,
+          "val_accuracy": 0.8537499904632568,
+          "val_loss": 0.4396381080150604
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9987499713897705,
+          "loss": 0.015100867487490177,
+          "val_accuracy": 0.8600000143051147,
+          "val_loss": 0.4618561267852783
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8600000143051147,
+        "loss": 0.4618561267852783,
+        "f1_macro": 0.8599964999124978
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "base",
+      "change": "Referencia",
+      "config": {
+        "seed": 44,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 646409,
+      "trainable_params": 646409,
+      "fit_seconds": 14.962816311046481,
+      "validation_seconds": 0.43034489697311074,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5337499976158142,
+          "loss": 0.6901803016662598,
+          "val_accuracy": 0.6743749976158142,
+          "val_loss": 0.6684281229972839
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8231250047683716,
+          "loss": 0.4646279215812683,
+          "val_accuracy": 0.8443750143051147,
+          "val_loss": 0.35136690735816956
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.942187488079071,
+          "loss": 0.17698125541210175,
+          "val_accuracy": 0.8637499809265137,
+          "val_loss": 0.3286176919937134
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9845312237739563,
+          "loss": 0.06893087178468704,
+          "val_accuracy": 0.8500000238418579,
+          "val_loss": 0.3932145833969116
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9957812428474426,
+          "loss": 0.02813149057328701,
+          "val_accuracy": 0.859375,
+          "val_loss": 0.41126078367233276
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.999218761920929,
+          "loss": 0.012265545316040516,
+          "val_accuracy": 0.856249988079071,
+          "val_loss": 0.4633134603500366
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.856249988079071,
+        "loss": 0.4633134603500366,
+        "f1_macro": 0.85622753555243
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "embedding_64",
+      "change": "Embeddings de 64 dimensiones",
+      "config": {
+        "seed": 42,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 64,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 1288713,
+      "trainable_params": 1288713,
+      "fit_seconds": 24.825785645050928,
+      "validation_seconds": 0.4436742840334773,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.530468761920929,
+          "loss": 0.6913313269615173,
+          "val_accuracy": 0.6768749952316284,
+          "val_loss": 0.6796220541000366
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8306249976158142,
+          "loss": 0.48379144072532654,
+          "val_accuracy": 0.8262500166893005,
+          "val_loss": 0.3822496831417084
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9426562786102295,
+          "loss": 0.17123542726039886,
+          "val_accuracy": 0.8537499904632568,
+          "val_loss": 0.33634936809539795
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9871875047683716,
+          "loss": 0.05985124409198761,
+          "val_accuracy": 0.8487499952316284,
+          "val_loss": 0.38281941413879395
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9976562261581421,
+          "loss": 0.022227544337511063,
+          "val_accuracy": 0.8543750047683716,
+          "val_loss": 0.4291204512119293
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9993749856948853,
+          "loss": 0.009805507026612759,
+          "val_accuracy": 0.856249988079071,
+          "val_loss": 0.47020813822746277
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.856249988079071,
+        "loss": 0.47020813822746277,
+        "f1_macro": 0.8562228171263631
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "embedding_64",
+      "change": "Embeddings de 64 dimensiones",
+      "config": {
+        "seed": 43,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 64,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 1288713,
+      "trainable_params": 1288713,
+      "fit_seconds": 26.51139351306483,
+      "validation_seconds": 0.4380885729333386,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5412499904632568,
+          "loss": 0.6856577396392822,
+          "val_accuracy": 0.7250000238418579,
+          "val_loss": 0.6434950232505798
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8515625,
+          "loss": 0.4104990065097809,
+          "val_accuracy": 0.8556249737739563,
+          "val_loss": 0.34100428223609924
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.953906238079071,
+          "loss": 0.14874809980392456,
+          "val_accuracy": 0.8512499928474426,
+          "val_loss": 0.34126046299934387
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.98828125,
+          "loss": 0.056342944502830505,
+          "val_accuracy": 0.8568750023841858,
+          "val_loss": 0.3848602771759033
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9975000023841858,
+          "loss": 0.02247440628707409,
+          "val_accuracy": 0.8587499856948853,
+          "val_loss": 0.44313308596611023
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9995312690734863,
+          "loss": 0.009665578603744507,
+          "val_accuracy": 0.8618749976158142,
+          "val_loss": 0.47322365641593933
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8618749976158142,
+        "loss": 0.47322365641593933,
+        "f1_macro": 0.8618745144025897
+      },
+      "min_loss_epoch": 2
+    },
+    {
+      "name": "embedding_64",
+      "change": "Embeddings de 64 dimensiones",
+      "config": {
+        "seed": 44,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 64,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 1288713,
+      "trainable_params": 1288713,
+      "fit_seconds": 25.35800458700396,
+      "validation_seconds": 0.4465121639659628,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5640624761581421,
+          "loss": 0.6847917437553406,
+          "val_accuracy": 0.7287499904632568,
+          "val_loss": 0.6383020281791687
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8473437428474426,
+          "loss": 0.4043113589286804,
+          "val_accuracy": 0.840624988079071,
+          "val_loss": 0.3621232211589813
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9568750262260437,
+          "loss": 0.1412881314754486,
+          "val_accuracy": 0.8587499856948853,
+          "val_loss": 0.3428933024406433
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9910937547683716,
+          "loss": 0.049669571220874786,
+          "val_accuracy": 0.8518750071525574,
+          "val_loss": 0.4165903329849243
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9975000023841858,
+          "loss": 0.018724350258708,
+          "val_accuracy": 0.8581249713897705,
+          "val_loss": 0.4450724124908447
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9996874928474426,
+          "loss": 0.007820617407560349,
+          "val_accuracy": 0.8550000190734863,
+          "val_loss": 0.492765873670578
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8550000190734863,
+        "loss": 0.492765873670578,
+        "f1_macro": 0.854999773437146
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "idf",
+      "change": "Embeddings ponderados por IDF",
+      "config": {
+        "seed": 42,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6,
+        "idf": true
+      },
+      "params": 666409,
+      "trainable_params": 646409,
+      "fit_seconds": 15.55853953503538,
+      "validation_seconds": 0.9266833569854498,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5137500166893005,
+          "loss": 0.6929462552070618,
+          "val_accuracy": 0.5456249713897705,
+          "val_loss": 0.6905738115310669
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8737499713897705,
+          "loss": 0.5946500301361084,
+          "val_accuracy": 0.8125,
+          "val_loss": 0.4918338358402252
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9442187547683716,
+          "loss": 0.20185032486915588,
+          "val_accuracy": 0.8418750166893005,
+          "val_loss": 0.35741081833839417
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.992968738079071,
+          "loss": 0.04513537511229515,
+          "val_accuracy": 0.8518750071525574,
+          "val_loss": 0.3730733394622803
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9989062547683716,
+          "loss": 0.015071192756295204,
+          "val_accuracy": 0.8518750071525574,
+          "val_loss": 0.40678271651268005
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9996874928474426,
+          "loss": 0.00682407571002841,
+          "val_accuracy": 0.8537499904632568,
+          "val_loss": 0.44055137038230896
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8537499904632568,
+        "loss": 0.44055137038230896,
+        "f1_macro": 0.8537353735373537
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "idf",
+      "change": "Embeddings ponderados por IDF",
+      "config": {
+        "seed": 43,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6,
+        "idf": true
+      },
+      "params": 666409,
+      "trainable_params": 646409,
+      "fit_seconds": 15.419233285007067,
+      "validation_seconds": 0.7681943089701235,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5096874833106995,
+          "loss": 0.6914729475975037,
+          "val_accuracy": 0.5981249809265137,
+          "val_loss": 0.6835530996322632
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8737499713897705,
+          "loss": 0.4813562333583832,
+          "val_accuracy": 0.8556249737739563,
+          "val_loss": 0.3475610017776489
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9590625166893005,
+          "loss": 0.12995167076587677,
+          "val_accuracy": 0.8443750143051147,
+          "val_loss": 0.37090957164764404
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9951562285423279,
+          "loss": 0.033064983785152435,
+          "val_accuracy": 0.8418750166893005,
+          "val_loss": 0.42810383439064026
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9993749856948853,
+          "loss": 0.011346839368343353,
+          "val_accuracy": 0.859375,
+          "val_loss": 0.4466807544231415
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9996874928474426,
+          "loss": 0.005294603295624256,
+          "val_accuracy": 0.8618749976158142,
+          "val_loss": 0.4798972010612488
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8618749976158142,
+        "loss": 0.4798972010612488,
+        "f1_macro": 0.8618745144025897
+      },
+      "min_loss_epoch": 2
+    },
+    {
+      "name": "idf",
+      "change": "Embeddings ponderados por IDF",
+      "config": {
+        "seed": 44,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6,
+        "idf": true
+      },
+      "params": 666409,
+      "trainable_params": 646409,
+      "fit_seconds": 16.987127365078777,
+      "validation_seconds": 0.662107523996383,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5237500071525574,
+          "loss": 0.6911913156509399,
+          "val_accuracy": 0.7237499952316284,
+          "val_loss": 0.678382933139801
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.878125011920929,
+          "loss": 0.45080405473709106,
+          "val_accuracy": 0.8587499856948853,
+          "val_loss": 0.32163840532302856
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9642187356948853,
+          "loss": 0.11486448347568512,
+          "val_accuracy": 0.8637499809265137,
+          "val_loss": 0.3397798240184784
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9959375262260437,
+          "loss": 0.03013659082353115,
+          "val_accuracy": 0.8643749952316284,
+          "val_loss": 0.38761740922927856
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.999218761920929,
+          "loss": 0.010734186507761478,
+          "val_accuracy": 0.859375,
+          "val_loss": 0.4298861622810364
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9998437762260437,
+          "loss": 0.004947176668792963,
+          "val_accuracy": 0.8606250286102295,
+          "val_loss": 0.4662117660045624
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8606250286102295,
+        "loss": 0.4662117660045624,
+        "f1_macro": 0.8606157984648206
+      },
+      "min_loss_epoch": 2
+    },
+    {
+      "name": "kernel_5",
+      "change": "Kernel de anchura 5",
+      "config": {
+        "seed": 42,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 5,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 647945,
+      "trainable_params": 647945,
+      "fit_seconds": 18.962846757960506,
+      "validation_seconds": 0.4220456479815766,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5253124833106995,
+          "loss": 0.692332923412323,
+          "val_accuracy": 0.6075000166893005,
+          "val_loss": 0.6877977252006531
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8040624856948853,
+          "loss": 0.5278289318084717,
+          "val_accuracy": 0.8237500190734863,
+          "val_loss": 0.3817289471626282
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9292187690734863,
+          "loss": 0.19716644287109375,
+          "val_accuracy": 0.8618749976158142,
+          "val_loss": 0.34071335196495056
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9821875095367432,
+          "loss": 0.07257656753063202,
+          "val_accuracy": 0.8581249713897705,
+          "val_loss": 0.38258031010627747
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.996874988079071,
+          "loss": 0.027811773121356964,
+          "val_accuracy": 0.8606250286102295,
+          "val_loss": 0.434782475233078
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9990624785423279,
+          "loss": 0.011611360125243664,
+          "val_accuracy": 0.856249988079071,
+          "val_loss": 0.48668041825294495
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.856249988079071,
+        "loss": 0.48668041825294495,
+        "f1_macro": 0.8562120309894332
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "kernel_5",
+      "change": "Kernel de anchura 5",
+      "config": {
+        "seed": 43,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 5,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 647945,
+      "trainable_params": 647945,
+      "fit_seconds": 16.27047359198332,
+      "validation_seconds": 0.41236109903547913,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5293750166893005,
+          "loss": 0.688944935798645,
+          "val_accuracy": 0.7131249904632568,
+          "val_loss": 0.6631008386611938
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8334375023841858,
+          "loss": 0.4388306438922882,
+          "val_accuracy": 0.8493750095367432,
+          "val_loss": 0.34687188267707825
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9473437666893005,
+          "loss": 0.16215024888515472,
+          "val_accuracy": 0.8581249713897705,
+          "val_loss": 0.34550392627716064
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.985156238079071,
+          "loss": 0.06416799873113632,
+          "val_accuracy": 0.8637499809265137,
+          "val_loss": 0.3927038908004761
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.996874988079071,
+          "loss": 0.024979282170534134,
+          "val_accuracy": 0.8550000190734863,
+          "val_loss": 0.47463780641555786
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9993749856948853,
+          "loss": 0.011062851175665855,
+          "val_accuracy": 0.8568750023841858,
+          "val_loss": 0.4988669157028198
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8568750023841858,
+        "loss": 0.4988669157028198,
+        "f1_macro": 0.8568744968244029
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "kernel_5",
+      "change": "Kernel de anchura 5",
+      "config": {
+        "seed": 44,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 5,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 647945,
+      "trainable_params": 647945,
+      "fit_seconds": 16.176148368045688,
+      "validation_seconds": 0.3985457420349121,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5356249809265137,
+          "loss": 0.6905073523521423,
+          "val_accuracy": 0.6756250262260437,
+          "val_loss": 0.6706455945968628
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8217187523841858,
+          "loss": 0.45682787895202637,
+          "val_accuracy": 0.8356249928474426,
+          "val_loss": 0.36924439668655396
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9474999904632568,
+          "loss": 0.1676463931798935,
+          "val_accuracy": 0.8637499809265137,
+          "val_loss": 0.33566439151763916
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9867187738418579,
+          "loss": 0.06112339347600937,
+          "val_accuracy": 0.859375,
+          "val_loss": 0.39912182092666626
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9965624809265137,
+          "loss": 0.023546701297163963,
+          "val_accuracy": 0.8587499856948853,
+          "val_loss": 0.43723151087760925
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9995312690734863,
+          "loss": 0.009753103367984295,
+          "val_accuracy": 0.8537499904632568,
+          "val_loss": 0.495625376701355
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8537499904632568,
+        "loss": 0.495625376701355,
+        "f1_macro": 0.8537497714840179
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "filters_48",
+      "change": "48 filtros",
+      "config": {
+        "seed": 42,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 48,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 652817,
+      "trainable_params": 652817,
+      "fit_seconds": 17.954254170064814,
+      "validation_seconds": 0.4954068000661209,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5339062213897705,
+          "loss": 0.6910095810890198,
+          "val_accuracy": 0.7043750286102295,
+          "val_loss": 0.6751276254653931
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8185937404632568,
+          "loss": 0.45941436290740967,
+          "val_accuracy": 0.8331249952316284,
+          "val_loss": 0.37008902430534363
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9417187571525574,
+          "loss": 0.16645076870918274,
+          "val_accuracy": 0.8612499833106995,
+          "val_loss": 0.3403346538543701
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9845312237739563,
+          "loss": 0.06337440758943558,
+          "val_accuracy": 0.856249988079071,
+          "val_loss": 0.3855675160884857
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9971874952316284,
+          "loss": 0.023585742339491844,
+          "val_accuracy": 0.8581249713897705,
+          "val_loss": 0.4403553307056427
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9993749856948853,
+          "loss": 0.010007415898144245,
+          "val_accuracy": 0.859375,
+          "val_loss": 0.4878365695476532
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.859375,
+        "loss": 0.4878365695476532,
+        "f1_macro": 0.8593151539854258
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "filters_48",
+      "change": "48 filtros",
+      "config": {
+        "seed": 43,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 48,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 652817,
+      "trainable_params": 652817,
+      "fit_seconds": 24.855754263000563,
+      "validation_seconds": 0.9301902970764786,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5289062261581421,
+          "loss": 0.6892887353897095,
+          "val_accuracy": 0.6899999976158142,
+          "val_loss": 0.6642782688140869
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8298437595367432,
+          "loss": 0.438583105802536,
+          "val_accuracy": 0.8487499952316284,
+          "val_loss": 0.3524479568004608
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9462500214576721,
+          "loss": 0.1645786464214325,
+          "val_accuracy": 0.8525000214576721,
+          "val_loss": 0.35749393701553345
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.985156238079071,
+          "loss": 0.065619096159935,
+          "val_accuracy": 0.8543750047683716,
+          "val_loss": 0.3936827778816223
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9962499737739563,
+          "loss": 0.025756418704986572,
+          "val_accuracy": 0.8525000214576721,
+          "val_loss": 0.46438971161842346
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9987499713897705,
+          "loss": 0.011233648285269737,
+          "val_accuracy": 0.8550000190734863,
+          "val_loss": 0.503013014793396
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8550000190734863,
+        "loss": 0.503013014793396,
+        "f1_macro": 0.8549979609088253
+      },
+      "min_loss_epoch": 2
+    },
+    {
+      "name": "filters_48",
+      "change": "48 filtros",
+      "config": {
+        "seed": 44,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 48,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 652817,
+      "trainable_params": 652817,
+      "fit_seconds": 20.523123565944843,
+      "validation_seconds": 0.5030132590327412,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5410937666893005,
+          "loss": 0.6893298625946045,
+          "val_accuracy": 0.7043750286102295,
+          "val_loss": 0.6576971411705017
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8309375047683716,
+          "loss": 0.4247986078262329,
+          "val_accuracy": 0.840624988079071,
+          "val_loss": 0.36538276076316833
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9495312571525574,
+          "loss": 0.15482693910598755,
+          "val_accuracy": 0.8637499809265137,
+          "val_loss": 0.3469616174697876
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9871875047683716,
+          "loss": 0.058570217341184616,
+          "val_accuracy": 0.8568750023841858,
+          "val_loss": 0.4315241277217865
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9964062571525574,
+          "loss": 0.022903911769390106,
+          "val_accuracy": 0.8550000190734863,
+          "val_loss": 0.46140071749687195
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9993749856948853,
+          "loss": 0.009507406502962112,
+          "val_accuracy": 0.8568750023841858,
+          "val_loss": 0.519970715045929
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8568750023841858,
+        "loss": 0.519970715045929,
+        "f1_macro": 0.8568736022812723
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "mean_pool",
+      "change": "Pooling medio local (3)",
+      "config": {
+        "seed": 42,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "mean",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 646409,
+      "trainable_params": 646409,
+      "fit_seconds": 15.938476003007963,
+      "validation_seconds": 0.4751690790290013,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5209375023841858,
+          "loss": 0.6925196647644043,
+          "val_accuracy": 0.6499999761581421,
+          "val_loss": 0.6869013905525208
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.78515625,
+          "loss": 0.5107700228691101,
+          "val_accuracy": 0.8374999761581421,
+          "val_loss": 0.3836882710456848
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9293749928474426,
+          "loss": 0.19171641767024994,
+          "val_accuracy": 0.8675000071525574,
+          "val_loss": 0.33626019954681396
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.9785937666893005,
+          "loss": 0.08013302087783813,
+          "val_accuracy": 0.8643749952316284,
+          "val_loss": 0.3784254789352417
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9939062595367432,
+          "loss": 0.03478793427348137,
+          "val_accuracy": 0.8606250286102295,
+          "val_loss": 0.4300291836261749
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9979687333106995,
+          "loss": 0.015773804858326912,
+          "val_accuracy": 0.8568750023841858,
+          "val_loss": 0.4937984049320221
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8568750023841858,
+        "loss": 0.4937984049320221,
+        "f1_macro": 0.8566666627547306
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "mean_pool",
+      "change": "Pooling medio local (3)",
+      "config": {
+        "seed": 43,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "mean",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 646409,
+      "trainable_params": 646409,
+      "fit_seconds": 15.19651719299145,
+      "validation_seconds": 0.4601921710418537,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5209375023841858,
+          "loss": 0.6912962198257446,
+          "val_accuracy": 0.6681249737739563,
+          "val_loss": 0.6770806312561035
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8137500286102295,
+          "loss": 0.4606884717941284,
+          "val_accuracy": 0.8412500023841858,
+          "val_loss": 0.3514837920665741
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.940625011920929,
+          "loss": 0.17605066299438477,
+          "val_accuracy": 0.8575000166893005,
+          "val_loss": 0.3385762870311737
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.979687511920929,
+          "loss": 0.07961652427911758,
+          "val_accuracy": 0.8650000095367432,
+          "val_loss": 0.38400769233703613
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9934375286102295,
+          "loss": 0.03528209030628204,
+          "val_accuracy": 0.8450000286102295,
+          "val_loss": 0.4791004955768585
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9978125095367432,
+          "loss": 0.017237545922398567,
+          "val_accuracy": 0.8531249761581421,
+          "val_loss": 0.5029523968696594
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8531249761581421,
+        "loss": 0.5029523968696594,
+        "f1_macro": 0.8530188405610146
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "mean_pool",
+      "change": "Pooling medio local (3)",
+      "config": {
+        "seed": 44,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "mean",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 646409,
+      "trainable_params": 646409,
+      "fit_seconds": 15.340716872015037,
+      "validation_seconds": 0.46325072599574924,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.5485937595367432,
+          "loss": 0.6864920258522034,
+          "val_accuracy": 0.7331249713897705,
+          "val_loss": 0.6320892572402954
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.8332812786102295,
+          "loss": 0.4058706760406494,
+          "val_accuracy": 0.84375,
+          "val_loss": 0.35449299216270447
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.9473437666893005,
+          "loss": 0.1593158096075058,
+          "val_accuracy": 0.8706250190734863,
+          "val_loss": 0.3347528576850891
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.984375,
+          "loss": 0.06761252135038376,
+          "val_accuracy": 0.8637499809265137,
+          "val_loss": 0.38774392008781433
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9940624833106995,
+          "loss": 0.02989025041460991,
+          "val_accuracy": 0.862500011920929,
+          "val_loss": 0.4283028841018677
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9982812404632568,
+          "loss": 0.013870895840227604,
+          "val_accuracy": 0.856249988079071,
+          "val_loss": 0.48966580629348755
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.856249988079071,
+        "loss": 0.48966580629348755,
+        "f1_macro": 0.8562356235623563
+      },
+      "min_loss_epoch": 3
+    },
+    {
+      "name": "global_max",
+      "change": "Pooling máximo global",
+      "config": {
+        "seed": 42,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "global_max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 642353,
+      "trainable_params": 642353,
+      "fit_seconds": 15.04783086804673,
+      "validation_seconds": 0.445377083029598,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.6490625143051147,
+          "loss": 0.6680954098701477,
+          "val_accuracy": 0.7231249809265137,
+          "val_loss": 0.6085336208343506
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.762499988079071,
+          "loss": 0.5212215781211853,
+          "val_accuracy": 0.7593749761581421,
+          "val_loss": 0.49338677525520325
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.8198437690734863,
+          "loss": 0.412131130695343,
+          "val_accuracy": 0.7799999713897705,
+          "val_loss": 0.44730687141418457
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.8667187690734863,
+          "loss": 0.32885977625846863,
+          "val_accuracy": 0.8112499713897705,
+          "val_loss": 0.4205833077430725
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9090625047683716,
+          "loss": 0.251816064119339,
+          "val_accuracy": 0.8193749785423279,
+          "val_loss": 0.40559786558151245
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9490625262260437,
+          "loss": 0.17892423272132874,
+          "val_accuracy": 0.8218749761581421,
+          "val_loss": 0.4024025797843933
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8218749761581421,
+        "loss": 0.4024025797843933,
+        "f1_macro": 0.8218498780492093
+      },
+      "min_loss_epoch": 6
+    },
+    {
+      "name": "global_max",
+      "change": "Pooling máximo global",
+      "config": {
+        "seed": 43,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "global_max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 642353,
+      "trainable_params": 642353,
+      "fit_seconds": 14.920272207004018,
+      "validation_seconds": 0.44692556804511696,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.6353124976158142,
+          "loss": 0.6661955118179321,
+          "val_accuracy": 0.731249988079071,
+          "val_loss": 0.6054118275642395
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.7632812261581421,
+          "loss": 0.5165621638298035,
+          "val_accuracy": 0.765625,
+          "val_loss": 0.4812627136707306
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.8232812285423279,
+          "loss": 0.4097065031528473,
+          "val_accuracy": 0.7943750023841858,
+          "val_loss": 0.4371122121810913
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.8665624856948853,
+          "loss": 0.32922717928886414,
+          "val_accuracy": 0.7987499833106995,
+          "val_loss": 0.41258591413497925
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9115625023841858,
+          "loss": 0.25521010160446167,
+          "val_accuracy": 0.8149999976158142,
+          "val_loss": 0.39543116092681885
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9476562738418579,
+          "loss": 0.18736156821250916,
+          "val_accuracy": 0.8168749809265137,
+          "val_loss": 0.3893081247806549
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8168749809265137,
+        "loss": 0.3893081247806549,
+        "f1_macro": 0.8168543245702347
+      },
+      "min_loss_epoch": 6
+    },
+    {
+      "name": "global_max",
+      "change": "Pooling máximo global",
+      "config": {
+        "seed": 44,
+        "max_words": 20000,
+        "min_frequency": 2,
+        "max_len": 512,
+        "embedding_dim": 32,
+        "filters": 24,
+        "kernel_size": 3,
+        "conv_stride": 1,
+        "conv_padding": "valid",
+        "conv_activation": "relu",
+        "pooling": "global_max",
+        "pool_size": 3,
+        "pool_stride": 3,
+        "pool_padding": "same",
+        "mask_padding_windows": true,
+        "output_activation": "sigmoid",
+        "optimizer": "Adam",
+        "learning_rate": 0.001,
+        "loss": "binary_crossentropy",
+        "threshold": 0.5,
+        "batch_size": 64,
+        "epochs": 6
+      },
+      "params": 642353,
+      "trainable_params": 642353,
+      "fit_seconds": 15.318347638938576,
+      "validation_seconds": 0.4015169559279457,
+      "epochs": [
+        {
+          "epoch": 1,
+          "accuracy": 0.6135937571525574,
+          "loss": 0.6768602728843689,
+          "val_accuracy": 0.7331249713897705,
+          "val_loss": 0.6369561553001404
+        },
+        {
+          "epoch": 2,
+          "accuracy": 0.7735937237739563,
+          "loss": 0.5472313761711121,
+          "val_accuracy": 0.7493749856948853,
+          "val_loss": 0.51670241355896
+        },
+        {
+          "epoch": 3,
+          "accuracy": 0.8223437666893005,
+          "loss": 0.42940205335617065,
+          "val_accuracy": 0.7893750071525574,
+          "val_loss": 0.45529675483703613
+        },
+        {
+          "epoch": 4,
+          "accuracy": 0.8670312762260437,
+          "loss": 0.340864360332489,
+          "val_accuracy": 0.8075000047683716,
+          "val_loss": 0.42211589217185974
+        },
+        {
+          "epoch": 5,
+          "accuracy": 0.9131249785423279,
+          "loss": 0.26013725996017456,
+          "val_accuracy": 0.8206250071525574,
+          "val_loss": 0.40263789892196655
+        },
+        {
+          "epoch": 6,
+          "accuracy": 0.9482812285423279,
+          "loss": 0.1868908554315567,
+          "val_accuracy": 0.8187500238418579,
+          "val_loss": 0.3955155909061432
+        }
+      ],
+      "final_validation": {
+        "accuracy": 0.8187500238418579,
+        "loss": 0.3955155909061432,
+        "f1_macro": 0.8187361219843394
+      },
+      "min_loss_epoch": 6
+    }
+  ],
+  "summary": [
+    {
+      "Variante": "Referencia",
+      "exactitud": 0.8568750023841858,
+      "desviacion_exactitud": 0.002864116833041459,
+      "f1_macro": 0.8568312598368433,
+      "perdida": 0.45769699414571124,
+      "ajuste_s": 14.785954065349264,
+      "parametros_entrenables": 646409
+    },
+    {
+      "Variante": "Embeddings de 64 dimensiones",
+      "exactitud": 0.8577083349227905,
+      "desviacion_exactitud": 0.0036621597626000876,
+      "f1_macro": 0.8576990349886996,
+      "perdida": 0.47873255610466003,
+      "ajuste_s": 25.56506124837324,
+      "parametros_entrenables": 1288713
+    },
+    {
+      "Variante": "Embeddings ponderados por IDF",
+      "exactitud": 0.8587500055631002,
+      "desviacion_exactitud": 0.004375010728869889,
+      "f1_macro": 0.8587418954682547,
+      "perdida": 0.4622201124827067,
+      "ajuste_s": 15.988300061707074,
+      "parametros_entrenables": 646409
+    },
+    {
+      "Variante": "Kernel de anchura 5",
+      "exactitud": 0.8556249936421713,
+      "desviacion_exactitud": 0.0016535986245470407,
+      "f1_macro": 0.8556120997659513,
+      "perdida": 0.4937242368857066,
+      "ajuste_s": 17.13648957266317,
+      "parametros_entrenables": 647945
+    },
+    {
+      "Variante": "48 filtros",
+      "exactitud": 0.8570833404858907,
+      "desviacion_exactitud": 0.0021949187001586456,
+      "f1_macro": 0.8570622390585078,
+      "perdida": 0.503606766462326,
+      "ajuste_s": 21.111043999670073,
+      "parametros_entrenables": 652817
+    },
+    {
+      "Variante": "Pooling medio local (3)",
+      "exactitud": 0.8554166555404663,
+      "desviacion_exactitud": 0.0020091058991319874,
+      "f1_macro": 0.8553070422927004,
+      "perdida": 0.4954722026983897,
+      "ajuste_s": 15.491903356004817,
+      "parametros_entrenables": 646409
+    },
+    {
+      "Variante": "Pooling máximo global",
+      "exactitud": 0.8191666603088379,
+      "desviacion_exactitud": 0.00252590133185956,
+      "f1_macro": 0.8191467748679279,
+      "perdida": 0.39574209849039715,
+      "ajuste_s": 15.095483571329774,
+      "parametros_entrenables": 642353
+    }
+  ],
+  "environment": {
+    "python": "3.11.15",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "device": "CPU",
+    "tensorflow_intraop_threads": 2,
+    "tensorflow_interop_threads": 1
+  },
+  "notebook_wall_seconds": 400.8256464799633
+}
