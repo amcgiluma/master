@@ -4,46 +4,41 @@
 
 ### Descripción de los corpus
 
-**Brown.** Reúne prosa inglesa publicada en Estados Unidos en 1961. Sus 500 muestras de unas 2000 palabras proceden de periódicos, revistas, libros y otras publicaciones, repartidas en 15 categorías. La versión etiquetada indica la clase gramatical de cada palabra. Es lo que se llama etiquetado léxico o etiquetado POS, del inglés *part of speech* [1].
+El corpus **Brown** reúne prosa en inglés estadounidense publicada en 1961. Sus 500 muestras, de unas 2000 palabras cada una, proceden de periódicos, revistas, libros y otros impresos repartidos en 15 categorías temáticas. Su versión anotada asigna a cada palabra la categoría gramatical correspondiente (etiquetado léxico o POS) [1].
 
-**SUSANNE.** La versión 5 vuelve a anotar 64 muestras de Brown, 16 de cada género seleccionado. Indica la clase gramatical y el lema (la forma de diccionario) de cada palabra. También marca qué palabras forman un grupo en la oración (constituyentes) y qué función sintáctica cumplen. Los índices señalan, por ejemplo, la posición que correspondería a un elemento desplazado [2].
+El corpus **SUSANNE** (versión 5) vuelve a anotar un subconjunto de 64 muestras de Brown, 16 por cada uno de los cuatro géneros elegidos. Además del etiquetado léxico, añade el lema de cada palabra y un análisis sintáctico detallado por constituyentes, funciones gramaticales e índices para rastrear elementos desplazados o elididos [2].
 
-**Penn Treebank.** En su primera fase, el proyecto anotó textos en inglés estadounidense procedentes de la prensa, libros, documentación técnica y transcripciones de habla. Los anotadores corrigieron las etiquetas y el análisis sintáctico que proponía el sistema automático. El artículo de 1993 recoge las cifras hasta noviembre de 1992 y expresa el tamaño del corpus en tokens, las unidades en que se divide el texto para etiquetarlo [3].
+El **Penn Treebank** anotó en su primera fase textos en inglés estadounidense procedentes de prensa financiera, el propio corpus Brown, libros, manuales técnicos y transcripciones de habla. En lugar de etiquetar desde cero, los anotadores humanos revisaban y corregían las salidas de un etiquetador y un analizador sintáctico automáticos; el artículo de referencia de 1993 recoge las cifras acumuladas hasta noviembre de 1992 [3].
 
 ### Comparativa concisa
 
-| Aspecto | Brown | SUSANNE, versión 5 | Penn Treebank, descripción de 1993 |
+| Aspecto | Brown | SUSANNE (versión 5) | Penn Treebank (descripción de 1993) |
 | --- | --- | --- | --- |
-| Anotación | POS | POS, lemas, constituyentes, funciones e índices | POS y análisis parcial por constituyentes |
-| Tamaño | 1 014 312 palabras en 500 muestras [1] | Unas 130 000 palabras en 64 muestras [2] | 4 885 798 tokens con POS. De ellos, 2 881 188 con análisis sintáctico esquemático [3, tabla 4] |
-| Etiquetas léxicas | 87 simples y 187 en total con las compuestas [3, §2.1 y nota 2] | 353, sin las etiquetas de componentes de expresiones fijas [2, §4.4] | 36 POS y 12 códigos de puntuación y moneda [3, tabla 2] |
-| Temáticas y géneros | 15 categorías, entre ellas noticias, religión, ciencia y ficción | Prensa, biografía/ensayo, prosa académica y aventuras | Noticias económicas, ciencia, literatura y consultas sobre vuelos |
-| Procedencia | Periódicos, revistas, libros y documentos publicados en Estados Unidos en 1961 | Subconjunto de las mismas publicaciones de Brown | Teletipo Dow Jones, Brown, libros, manuales y transcripciones de radio |
+| Tipo de etiquetado | Léxico (POS) | Léxico (POS), lemas, constituyentes, funciones e índices sintácticos | Léxico (POS) y análisis sintáctico parcial por constituyentes |
+| Tamaño del corpus | 1 014 312 palabras en 500 muestras [1] | Unas 130 000 palabras en 64 muestras [2] | 4 885 798 tokens con POS (2 881 188 con análisis sintáctico esquemático) [3, tabla 4] |
+| Tamaño del conjunto de etiquetas | 87 simples; 187 en total con las compuestas [3, §2.1 y nota 2] | 353, sin los códigos de componentes de expresiones fijas [2, §4.4] | 36 POS y 12 de puntuación y moneda [3, tabla 2] |
+| Temáticas incluidas | 15 categorías: prensa, ensayo, religión, ciencia, ficción y otras | Prensa, biografía/ensayo, prosa académica y ficción de aventuras | Noticias económicas, ciencia, literatura y consultas sobre vuelos |
+| Procedencia de los textos | Periódicos, revistas, libros y documentos publicados en EE. UU. en 1961 | Subconjunto de las mismas publicaciones de Brown | Teletipo Dow Jones, Brown, libros, manuales técnicos y transcripciones de radio |
 
-El recuento de Brown es el de Marcus et al. [3]. Una contracción como *I'm* reúne dos etiquetas en un código. Algunas etiquetas de SUSANNE no aparecen en la muestra. La fila «Etiquetas léxicas» excluye `N` en SUSANNE y `NP` en Penn, que señalan un sintagma nominal [2, §4.10; 3, tabla 3].
+El recuento de etiquetas de Brown sigue a Marcus et al. [3] e incluye códigos compuestos para contracciones como *I'm*. Algunas de las 353 etiquetas definidas en SUSANNE no aparecen en la muestra, y en la fila de etiquetas léxicas quedan fuera las sintácticas (`N` en SUSANNE y `NP` en Penn) que marcan sintagmas nominales [2, §4.10; 3, tabla 3].
 
-### Elección para estimar frecuencias de etiquetas y parejas consecutivas
+### Elección entre Brown y SUSANNE
 
-Brown es más adecuado que SUSANNE porque reúne más texto y más géneros.  
-Su inventario más reducido reparte los casos entre menos etiquetas y parejas.  
-Brown marca el fin de oración [1]. Se cuentan solo parejas consecutivas dentro de cada oración.  
-Las frecuencias describen prosa estadounidense publicada en 1961.
+Brown es más apropiado que SUSANNE para estimar frecuencias de etiquetas léxicas y de parejas consecutivas. Reúne casi ocho veces más palabras y quince géneros frente a cuatro, con conteos más representativos (aunque de prosa estadounidense de 1961). Su inventario más compacto reduce la dispersión al combinar parejas y marca el fin de oración para no mezclar etiquetas entre frases [1].
 
 ## Parte II. Comparativa de etiquetadores estadísticos
 
-En *I watch the birds*, *watch* significa «observo». Es un verbo en presente y recibe la etiqueta VBP. En *The old watch on my desk*, *watch* significa «reloj». Es un sustantivo y recibe NN, la etiqueta de nombre común singular o de masa. Los dos etiquetadores trabajan en inglés y se enfrentan a este cambio de clase gramatical entre oraciones.
-
 ### Etiquetadores seleccionados
 
-**NLTK PerceptronTagger.** Recorre la oración de izquierda a derecha. Si la palabra figura en su diccionario, usa la etiqueta que consta allí. Para construir ese diccionario, el código exige al menos 20 apariciones de la palabra y que la misma etiqueta se use en al menos el 97 % de ellas [4]. Para las demás palabras, un perceptrón promediado puntúa las etiquetas posibles según la forma de la palabra, las palabras cercanas y las etiquetas que ya ha asignado. El paquete inglés `averaged_perceptron_tagger_eng` distingue 45 etiquetas. Su índice no indica qué parte de los datos se usó para entrenar el modelo [4, 5].
+Se comparan dos etiquetadores estadísticos de inglés con arquitecturas distintas que trabajan sobre variantes del inventario Penn Treebank [3, 8], lo que permite evaluar sus salidas directamente sin tablas de conversión.
 
-**spaCy en_core_web_sm 3.8.0.** `tok2vec` representa cada token a partir de rasgos como el prefijo y el sufijo. El codificador convolucional Maxout (`MaxoutWindowEncoder`) incorpora el contexto de los tokens vecinos [7]. Con esa información, `tagger` elige una de 50 etiquetas. En la prueba se leyó la etiqueta detallada `tag_` a la salida de `tagger`, con `attribute_ruler` desactivado. Los metadatos citan OntoNotes 5 entre las fuentes del modelo [6].
+**NLTK `PerceptronTagger`** procesa la oración de izquierda a derecha. Antes de recurrir al clasificador, consulta un diccionario interno de palabras consideradas no ambiguas (las que aparecieron al menos 20 veces durante el entrenamiento con la misma etiqueta en al menos el 97 % de los casos) [4]. Para el resto de tokens, un perceptrón promediado puntúa las etiquetas candidatas a partir de rasgos morfológicos de la palabra, el contexto inmediato y las etiquetas ya asignadas. El modelo inglés `averaged_perceptron_tagger_eng` emplea 45 etiquetas; el índice de distribución de NLTK no especifica qué partición exacta de datos se utilizó para entrenarlo [4, 5].
 
-Los dos modelos usan variantes del inventario Penn [3, 8]. Ambos pueden asignar todas las etiquetas que aparecen en la referencia manual de esta prueba. Además de NN, ambos usan NNS para el nombre común plural y NNP para el nombre propio. Las diferencias entre los inventarios quedan fuera de la prueba. Por ejemplo, el texto carece de guiones, que spaCy etiqueta como HYPH.
+**spaCy `en_core_web_sm` (3.8.0)** calcula primero una representación contextual de cada token mediante `tok2vec`, combinando rasgos léxicos (forma, prefijos y sufijos) con un codificador convolucional (`MaxoutWindowEncoder`) que incorpora el contexto vecino [7]. Sobre esas representaciones, el componente `tagger` elige entre 50 etiquetas detalladas, con OntoNotes 5 entre las fuentes declaradas del modelo [6]. Para comparar el etiquetador estadístico en igualdad de condiciones y con la misma granularidad que NLTK, se tomó la etiqueta detallada `tag_` y se desactivó `attribute_ruler`.
 
 ### Texto de prueba
 
-El texto de prueba contiene 16 oraciones, una por línea. Ocho palabras aparecen dos veces y cambian de clase gramatical entre una aparición y la otra.
+El texto consta de 16 oraciones en inglés, una por línea (146 tokens en total, 129 si se descarta la puntuación). Incluye ocho palabras ambiguas que aparecen dos veces cada una cambiando de categoría gramatical: *watch* (VBP/NN), *can* (MD/NN), *book* (VBP/NN), *saw* (VBD/NN), *light* (NN/VBP), *flies* (NNS/VBZ), *like* (VBP/IN) y *close* (VBP/JJ).
 
 ```text
 At dawn, I watch the birds by the river.
@@ -66,15 +61,7 @@ Our close friends stay for a quiet meal.
 
 ### Referencia manual
 
-La referencia manual se fijó antes de ejecutar los modelos, según la guía Penn [8]. Los nombres que modifican a otro nombre, como *metal*, *garden* y *paper*, conservan la etiqueta NN. En *Fruit flies*, *Fruit* también recibe NN pese a la mayúscula inicial.
-
-En *I can hear*, *can* es un verbo modal (MD) y *hear* está en la forma base (VB). En *I saw*, *saw* está en pasado (VBD). En *has stopped*, *stopped* es un participio pasado (VBN).
-
-En el presente de indicativo, VBZ marca la tercera persona del singular y VBP se usa para las demás personas. La distinción permite detectar errores de flexión. Por ejemplo, etiquetar *lies* como forma base (VB) identifica el verbo, pero pierde la marca de tercera persona del singular (VBZ).
-
-En *The old watch*, *The* es un determinante (DT) y *old* es un adjetivo (JJ). *I* es un pronombre personal (PRP) y *my* recibe la etiqueta de posesivo (PRP$).
-
-La etiqueta IN se usa para preposiciones como *on* y para conjunciones subordinantes. WRB identifica adverbios interrogativos o relativos, como *when* en la subordinada temporal de la línea 15. El punto y la coma se cuentan como tokens separados.
+La referencia se anotó manualmente antes de ejecutar los modelos siguiendo las directrices de Penn Treebank [8]. Según esa convención, los sustantivos que modifican a otro sustantivo (*metal*, *garden*, *paper* y *Fruit* en inicio de oración) mantienen la etiqueta `NN`, los signos de puntuación se cuentan como tokens propios y los verbos distinguen forma base (`VB`), presente en tercera persona (`VBZ`), resto de presentes (`VBP`), pasado (`VBD`) y participio (`VBN`).
 
 ```text
 At/IN dawn/NN ,/, I/PRP watch/VBP the/DT birds/NNS by/IN the/DT river/NN ./.
@@ -97,9 +84,9 @@ Our/PRP$ close/JJ friends/NNS stay/VBP for/IN a/DT quiet/JJ meal/NN ./.
 
 ### Resultados del etiquetado
 
-Los dos modelos recibieron los mismos tokens y procesaron cada línea por separado. Se usaron NLTK 3.10.4 y spaCy 3.8.18 con Python 3.11.15. En las salidas, cada palabra va seguida de una barra y su etiqueta.
+Ambos etiquetadores recibieron exactamente los mismos 146 tokens y procesaron cada línea como una oración independiente. Cada token aparece seguido de `/` y la etiqueta asignada.
 
-#### NLTK PerceptronTagger
+#### NLTK `PerceptronTagger`
 
 ```text
 At/IN dawn/NN ,/, I/PRP watch/VBP the/DT birds/NNS by/IN the/DT river/NN ./.
@@ -120,7 +107,7 @@ We/PRP close/VBP the/DT gate/NN when/WRB the/DT sky/NN grows/VBZ dark/NN ./.
 Our/PRP$ close/JJ friends/NNS stay/VBP for/IN a/DT quiet/JJ meal/NN ./.
 ```
 
-#### spaCy en_core_web_sm
+#### spaCy `en_core_web_sm`
 
 ```text
 At/IN dawn/NN ,/, I/PRP watch/VBP the/DT birds/NNS by/IN the/DT river/NN ./.
@@ -143,54 +130,58 @@ Our/PRP$ close/JJ friends/NNS stay/VBP for/IN a/DT quiet/JJ meal/NN ./.
 
 ### Observaciones sobre la comparativa y conclusiones
 
-La exactitud es la proporción de tokens con la etiqueta correcta. Se calculó para el texto completo y se volvió a calcular excluyendo los 17 signos de puntuación. El tercer cálculo toma solo las 16 apariciones de las palabras ambiguas.
+Aunque la exactitud global supera el 92 % en ambos sistemas, la brecha real aparece al aislar los 16 casos de palabras ambiguas, donde spaCy acierta 13 frente a 9 de NLTK.
 
-| Evaluación | NLTK | spaCy |
+| Subconjunto evaluado | NLTK | spaCy |
 | --- | --- | --- |
-| Todos los tokens | 135/146 = 92,47 % | 143/146 = 97,95 % |
-| Sin puntuación | 118/129 = 91,47 % | 126/129 = 97,67 % |
-| Apariciones de las ocho palabras de contraste | 9/16 = 56,25 % | 13/16 = 81,25 % |
+| Todos los tokens (146) | 135/146 (92,47 %) | 143/146 (97,95 %) |
+| Sin signos de puntuación (129) | 118/129 (91,47 %) | 126/129 (97,67 %) |
+| Palabras ambiguas de contraste (16) | 9/16 (56,25 %) | 13/16 (81,25 %) |
 
-Para cada palabra ambigua, las dos etiquetas de referencia se dan en el orden de sus apariciones en el texto. *watch* (VBP/NN), *can* (MD/NN), *book* (VBP/NN) y *saw* (VBD/NN) aparecen primero como verbos y luego como sustantivos. *light* (NN/VBP) y *flies* (NNS/VBZ) aparecen primero como sustantivos y luego como verbos. *like* (VBP/IN) pasa de verbo a preposición y *close* (VBP/JJ), de verbo a adjetivo.
+#### Efecto del conjunto de etiquetas
 
-La tabla recoge los tokens que al menos un modelo etiquetó mal.
+Ambos modelos usan variantes del esquema Penn y cubren todas las categorías presentes en la referencia. Las etiquetas adicionales de spaCy (50 frente a 45, como `HYPH` para guiones) no aparecen en este texto, así que la diferencia entre inventarios no altera la comparación. Lo que sí pesa es la granularidad propia de Penn: al separar flexiones verbales y tipos de sustantivo, saca a la luz fallos que un esquema más grueso (como Universal POS) ocultaría. De los 11 errores de NLTK, dos afectan solo a la flexión verbal (`lies` etiquetado como `VB` en lugar de `VBZ` y `light` como pasado `VBD` en vez de `VBP`) y uno confunde nombre común con propio (`Fruit` como `NNP`); los otros ocho, al igual que los tres errores de spaCy, son confusiones entre categorías gramaticales distintas.
+
+#### Análisis de errores
+
+La tabla siguiente agrupa los 11 tokens en los que falló al menos uno de los dos sistemas.
 
 | Línea | Token | Referencia | NLTK | spaCy |
 | --- | --- | --- | --- | --- |
-| 4 | can | NN | MD | MD |
-| 4 | lies | VBZ | VB | VBZ |
-| 5 | book | VBP | NN | VBP |
-| 9 | light | NN | JJ | NN |
-| 9 | bright | JJ | VBN | JJ |
-| 10 | light | VBP | VBD | VBP |
-| 11 | Fruit | NN | NNP | NN |
-| 11 | flies | NNS | VBZ | NNS |
-| 12 | flies | VBZ | NNS | NNS |
-| 13 | like | VBP | IN | IN |
-| 15 | dark | JJ | NN | JJ |
+| 4 | can | NN | **MD** | **MD** |
+| 4 | lies | VBZ | **VB** | VBZ |
+| 5 | book | VBP | **NN** | VBP |
+| 9 | light | NN | **JJ** | NN |
+| 9 | bright | JJ | **VBN** | JJ |
+| 10 | light | VBP | **VBD** | VBP |
+| 11 | Fruit | NN | **NNP** | NN |
+| 11 | flies | NNS | **VBZ** | NNS |
+| 12 | flies | VBZ | **NNS** | **NNS** |
+| 13 | like | VBP | **IN** | **IN** |
+| 15 | dark | JJ | **NN** | JJ |
 
-Los dos modelos coinciden en tres errores. En *a metal can*, el artículo *a* y el modificador *metal* preceden al sustantivo *can* (NN). En *a small bird flies*, *flies* concuerda con el sujeto singular *a small bird* (VBZ). En *the children like the music*, *like* es el verbo en presente de un sujeto plural (VBP).
+Los dos etiquetadores coinciden en tres fallos, todos ellos sobre usos menos frecuentes de palabras muy sesgadas hacia otra categoría. En *A metal can lies*, ambos toman *can* por verbo modal (`MD`) pese al artículo y al modificador previos; en *A small bird flies*, etiquetan *flies* como sustantivo plural (`NNS`) en vez de verbo en tercera persona (`VBZ`), probablemente atraídos por el sintagma nominal *bird flies*; y en *The children like the music*, prefieren la lectura preposicional (`IN`) de *like* sobre la verbal (`VBP`).
 
-En NLTK, el diccionario toma *can* por modal (MD) y *book* por sustantivo (NN). Así se explican el error con el sustantivo *can* en la línea 4 y el error con el verbo *book* en la 5. En la línea 4, NLTK asigna MD a *can* y VB a *lies*, el patrón de un modal seguido de una forma base. La salida por sí sola deja abierta la causa del error en *lies*.
+Los otros ocho errores corresponden únicamente a NLTK y reflejan dos limitaciones claras de su diseño. La primera es el diccionario fijo: *can* figura bloqueado como `MD` y *book* como `NN`, de modo que el perceptrón ni siquiera evalúa el contexto en *A metal can* ni en *We book a room*. En la línea 4, asignar `MD` a *can* favorece además la etiqueta `VB` en *lies*, siguiendo la secuencia habitual de modal más infinitivo, aunque desde la salida no puede aislarse del todo cuánto pesó esa etiqueta previa frente al resto de rasgos. La segunda limitación es una mayor fragilidad contextual: NLTK falla en los dos usos de *light* (adjetivo `JJ` donde significa «luz» y pasado `VBD` donde significa «encienden»), interpreta *Fruit flies* como nombre propio más verbo (`NNP` + `VBZ`) guiado por la mayúscula inicial, y etiqueta mal los adjetivos predicativos en *is bright* (`VBN`) y *grows dark* (`NN`). spaCy resuelve los ocho casos correctamente.
 
-NLTK toma *light* por adjetivo en la línea 9, donde significa «luz», y por verbo en pasado en la 10, donde significa «encienden». En *Fruit flies* asigna a *Fruit* la etiqueta de nombre propio y a *flies* la de verbo, aunque ambos son sustantivos. En *is bright* y *grows dark*, los adjetivos describen el estado del sujeto. NLTK etiqueta *bright* como participio pasado y *dark* como sustantivo. spaCy acierta en estos casos y asigna a *lies* la etiqueta VBZ de presente.
+#### Conclusiones
 
-spaCy acertó ocho tokens más en el texto completo y cuatro más entre las 16 apariciones de las palabras ambiguas. La ventaja se ha medido solo en esta muestra construida. La comparación deja sin resolver cuánto influyeron por separado el modelo y su entrenamiento.
+Sobre este texto, spaCy `en_core_web_sm` ofrece un desempeño claramente superior al de NLTK `PerceptronTagger`, sobre todo en la desambiguación dependiente del contexto (+25 puntos porcentuales en las 16 apariciones de contraste). El atajo del diccionario léxico de NLTK resulta rápido, pero penaliza palabras frecuentes que cambian de categoría con facilidad en inglés. Con todo, la ventaja observada responde a una muestra breve creada a propósito para concentrar ambigüedades, y en ella influyen a la vez la arquitectura neuronal y el corpus de entrenamiento de cada modelo.
 
 ## Referencias
 
-[1] Francis, W. N. y Kučera, H. Manual of Information to Accompany a Standard Corpus of Present-Day Edited American English. Brown University, edición revisada de 1979. [Manual de Brown](https://icame.info/icame_static/manuals/BROWN/INDEX.HTM), §§1 y 4.
+[1] Francis, W. N. y Kučera, H. (1979). *Manual of Information to Accompany a Standard Corpus of Present-Day Edited American English* (ed. rev.). Brown University. [Manual de Brown](https://icame.info/icame_static/manuals/BROWN/INDEX.HTM), §§1 y 4.
 
-[2] Sampson, G. The SUSANNE Corpus: Documentation. Release 5, 2000. [Documentación](https://www.grsampson.net/SueDoc.html), §§2 y 4.4. [Índice estable de recursos del autor](https://www.grsampson.net/Resources.html).
+[2] Sampson, G. (2000). *The SUSANNE Corpus: Documentation* (Release 5). [Documentación](https://www.grsampson.net/SueDoc.html), §§2 y 4.4; [índice de recursos](https://www.grsampson.net/Resources.html).
 
-[3] Marcus, M. P., Santorini, B. y Marcinkiewicz, M. A. 1993. Building a Large Annotated Corpus of English: The Penn Treebank. Computational Linguistics, 19(2), 313–330. [Artículo original](https://aclanthology.org/J93-2004/), §§1, 2 y 5, tablas 2 y 4.
+[3] Marcus, M. P., Santorini, B. y Marcinkiewicz, M. A. (1993). Building a Large Annotated Corpus of English: The Penn Treebank. *Computational Linguistics*, 19(2), 313–330. [Artículo original](https://aclanthology.org/J93-2004/), §§1, 2 y 5, tablas 2 y 4.
 
-[4] NLTK Project. nltk.tag.perceptron. [Implementación de PerceptronTagger](https://www.nltk.org/_modules/nltk/tag/perceptron.html).
+[4] NLTK Project. `nltk.tag.perceptron`. [Implementación de PerceptronTagger](https://www.nltk.org/_modules/nltk/tag/perceptron.html).
 
-[5] NLTK Data. [Índice del paquete averaged_perceptron_tagger_eng](https://github.com/nltk/nltk_data/blob/gh-pages/index.xml).
+[5] NLTK Data. [Índice del paquete `averaged_perceptron_tagger_eng`](https://github.com/nltk/nltk_data/blob/gh-pages/index.xml).
 
-[6] Explosion. [Metadatos de en_core_web_sm 3.8.0](https://raw.githubusercontent.com/explosion/spacy-models/master/meta/en_core_web_sm-3.8.0.json).
+[6] Explosion. [Metadatos de `en_core_web_sm` 3.8.0](https://raw.githubusercontent.com/explosion/spacy-models/master/meta/en_core_web_sm-3.8.0.json).
 
-[7] Explosion. [Arquitecturas de spaCy](https://spacy.io/api/architectures). Configuración efectiva del modelo instalado: spacy.Tagger.v2, spacy.MultiHashEmbed.v2 y spacy.MaxoutWindowEncoder.v2.
+[7] Explosion. [Arquitecturas de spaCy (`Tagger`, `MultiHashEmbed`, `MaxoutWindowEncoder`)](https://spacy.io/api/architectures).
 
-[8] Santorini, B. 1990. Part-of-Speech Tagging Guidelines for the Penn Treebank Project. Tercera revisión, reimpresión de 1995. University of Pennsylvania. [Guía de etiquetado distribuida con Treebank-3](https://catalog.ldc.upenn.edu/docs/LDC99T42/tagguid1.pdf).
+[8] Santorini, B. (1990/1995). *Part-of-Speech Tagging Guidelines for the Penn Treebank Project* (3.ª rev.). University of Pennsylvania. [Guía de etiquetado (Treebank-3)](https://catalog.ldc.upenn.edu/docs/LDC99T42/tagguid1.pdf).
