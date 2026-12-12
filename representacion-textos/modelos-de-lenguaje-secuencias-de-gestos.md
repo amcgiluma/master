@@ -8,7 +8,7 @@ Cada posición admite 20 gestos. Cuentan el orden y las repeticiones, y se usa u
 
 ### Probabilidades individuales y condicionadas
 
-Hay 20 probabilidades de primer gesto P(w<sub>1</sub>). Para una longitud k de 1 a 8, hay 20<sup>k</sup> historias posibles y 20 continuaciones por historia. Se necesitan **538.947.368.400 probabilidades condicionadas** (∑<sub>k=1…8</sub> 20<sup>k+1</sup>). Son entradas de las tablas. En cada fila basta estimar 19 valores libres, porque las 20 probabilidades suman uno.
+Hay 20 probabilidades para el primer gesto, P(w<sub>1</sub>). Para cada longitud k de 1 a 8, hay 20<sup>k</sup> historias posibles y 20 continuaciones por historia. Se necesitan **538.947.368.400 probabilidades condicionadas** (∑<sub>k=1…8</sub> 20<sup>k+1</sup>). En cada fila basta estimar 19 valores libres, porque las 20 probabilidades suman uno.
 
 El recuento usa solo los gestos del repertorio. La probabilidad de un prefijo de longitud L incluye las conversaciones que empiezan así y continúan. Para modelar el fin exacto de una conversación se necesita una probabilidad de cierre adicional (Jurafsky y Martin, 2026, §3.1.2).
 
@@ -20,7 +20,7 @@ La regla de la cadena descompone la probabilidad conjunta en predicciones sucesi
 
 ### Probabilidades condicionadas y contraste numérico
 
-Desde el cuarto gesto se usa la misma tabla. Tiene 20<sup>3</sup> = 8.000 contextos de tres gestos y 20 salidas en cada uno, es decir, **160.000 probabilidades**. Al inicio se añaden 400 condicionadas para el segundo gesto y 8.000 para el tercero, cuando el contexto disponible es más corto. En total son **168.400 condicionadas** y 20 probabilidades iniciales. Con tres marcas de inicio, las 20 iniciales se escriben también como condicionadas (Jurafsky y Martin, 2026, §3.1).
+Desde el cuarto gesto se usa la misma tabla. Tiene 20<sup>3</sup> = 8.000 contextos de tres gestos y 20 continuaciones en cada uno, lo que da **160.000 probabilidades**. Se añaden 400 para el segundo gesto y 8.000 para el tercero. Así se pasa de 538.947.368.400 a **168.400 condicionadas**. Las 20 probabilidades iniciales se cuentan aparte, aunque pueden escribirse como condicionadas si se anteponen tres marcas de inicio (Jurafsky y Martin, 2026, §3.1).
 
 ### *Markov assumption*, *Maximum Likelihood estimation* y *n-gram*
 
@@ -36,7 +36,7 @@ Las grabaciones del grupo de referencia destinadas a entrenamiento (*training se
 
 ### Evaluación extrínseca e intrínseca
 
-La perplejidad ofrece una evaluación intrínseca. Mide cuánto ajuste consigue el modelo en las grabaciones reservadas. Para una evaluación extrínseca se puede añadir el modelo a un transcriptor automático de vídeo y medir si comete menos errores al identificar gestos que el mismo transcriptor sin el modelo, tomando como referencia una anotación humana (Jurafsky y Martin, 2026, §3.2).
+La perplejidad mide directamente el ajuste del modelo a las grabaciones reservadas. Es una evaluación intrínseca. Para evaluarlo de forma extrínseca, se puede comparar el error de un transcriptor automático de gestos con y sin el modelo, usando la misma anotación humana como referencia (Jurafsky y Martin, 2026, §3.2).
 
 ### *Perplexity*
 
@@ -46,7 +46,7 @@ La hipótesis cultural predice menor perplejidad en el grupo de referencia. La d
 
 ### *Smoothing*
 
-Si un contexto aparece en entrenamiento, la estimación directa da cero a los gestos que nunca lo siguieron. Si falta el contexto, el cociente queda sin definir. Un solo cero hace infinita la perplejidad de la muestra. Con suavizado aditivo, P<sub>α</sub>(w | h) = [C(h, w) + α] / [C(h) + 20α], donde α &gt; 0 se elige con el conjunto de desarrollo. Un contexto que nunca aparece recibe una distribución uniforme sobre los 20 gestos. Después se aplica el mismo suavizado en las dos pruebas (Jurafsky y Martin, 2026, §3.6.1–3.6.2).
+Si un contexto aparece en entrenamiento, la estimación directa da cero a los gestos que nunca lo siguieron. Si falta el contexto, el cociente queda sin definir. Basta una probabilidad cero para que la perplejidad de la muestra sea infinita. Con suavizado aditivo, P<sub>α</sub>(w | h) = [C(h, w) + α] / [C(h) + 20α]. Se elige el α &gt; 0 que dé menor perplejidad en desarrollo entre los valores probados y se usa en ambas pruebas. Si el contexto es nuevo, cada gesto recibe probabilidad 1/20 (Jurafsky y Martin, 2026, §3.6.1–3.6.2).
 
 ## Referencia
 
