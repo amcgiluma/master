@@ -29,6 +29,21 @@ Dar más peso a E5 elevará el nDCG@10 de RRF. Recall@50 medirá si la mejora de
 
 **Metodología.** Comparar con la fusión equiponderada (nDCG@10 de 0,7639 y Recall@50 de 0,9780). Duplicar solo el peso de E5 en la suma de recíprocos de puestos (BM25 = 1, E5 = 2). Mantener $k=60$, las dos entradas top 100 y la salida top 100. Comparar el delta de nDCG@10 de la fusión y medir el efecto final manteniendo el mismo reranker y su profundidad. Registrar tiempo de fusión por consulta y tiempo adicional de reranking. La predicción se cumple si el delta de nDCG@10 de RRF es positivo.
 
+**Resultado.** En la fusión, duplicar el peso de E5 elevó nDCG@10 de 0,7639 a 0,8004 (+0,0365) y MRR@10 de 0,7202 a 0,7579 (+0,0376), pero redujo Recall@50 de 0,9780 a 0,9680 (-0,0100; salieron cinco pasajes relevantes del top 50 y no entró ninguno). Tras reordenar los 50 primeros candidatos con el mismo cross-encoder, el efecto se invirtió: nDCG@10 bajó de 0,8872 a 0,8748 (-0,0124) y MRR@10 de 0,8634 a 0,8522 (-0,0112), con 27 retrocesos frente a 5 mejoras en el top 10.
+
+| 500 consultas | nDCG@10 | MRR@10 | Recall@50 |
+|---|---:|---:|---:|
+| BM25 original | 0,6249 | 0,5895 | 0,7980 |
+| E5-base original | 0,8528 | 0,8242 | 0,9580 |
+| RRF 1:1 (referencia) | 0,7639 | 0,7202 | 0,9780 |
+| RRF 1:2 (BM25 = 1, E5 = 2) | 0,8004 | 0,7579 | 0,9680 |
+| Sistema final 1:1 (referencia) | 0,8872 | 0,8634 | 0,9780 |
+| Sistema final 1:2 | 0,8748 | 0,8522 | 0,9680 |
+
+En diez rondas alternadas sobre las 500 consultas, la fusión tardó de media 0,094 ms por consulta en 1:1 y 0,091 ms en 1:2 (mediana de diferencia pareada -0,003 ms). En el reranking, 15.688 pares coincidieron con la referencia y los 9.312 nuevos tardaron 591,33 s en 50 bloques con dos hilos de CPU (tras 1,45 s de carga del modelo). En la medición directa y pareada sobre 20 consultas prefijadas (`0, 25, …, 475`), con el modelo cargado y sin caché, la reordenación de los 50 candidatos tuvo una mediana de 3,245 s en 1:1 (media 3,186 s; 6.300 tokens de media) y de 3,217 s en 1:2 (media 3,302 s; 6.351 tokens), con una diferencia pareada mediana de +0,066 s por consulta.
+
+[Comparación de calidad y tiempos](experimento2.py) y [medición pareada de latencia](medir_experimento2.py). Los scripts se ejecutan desde la carpeta de la práctica con el corpus, los rankings de referencia y el modelo local, que quedan fuera del repositorio.
+
 ## Profundidad del reranking
 
 Reordenar 25 candidatos reducirá el tiempo de reranking y perderá como máximo 0,01 de nDCG@10 medio respecto al top 50.
