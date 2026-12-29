@@ -42,6 +42,8 @@ Dar más peso a E5 elevará el nDCG@10 de RRF. Recall@50 medirá si la mejora de
 
 En diez rondas alternadas sobre las 500 consultas, la fusión tardó de media 0,094 ms por consulta en 1:1 y 0,091 ms en 1:2 (mediana de diferencia pareada -0,003 ms). En el reranking, 15.688 pares coincidieron con la referencia y los 9.312 nuevos tardaron 591,33 s en 50 bloques con dos hilos de CPU (tras 1,45 s de carga del modelo). En la medición directa y pareada sobre 20 consultas prefijadas (`0, 25, …, 475`), con el modelo cargado y sin caché, la reordenación de los 50 candidatos tuvo una mediana de 3,245 s en 1:1 (media 3,186 s; 6.300 tokens de media) y de 3,217 s en 1:2 (media 3,302 s; 6.351 tokens), con una diferencia pareada mediana de +0,066 s por consulta.
 
+El análisis de ocho consultas explica este comportamiento: duplicar el peso de E5 mejora el orden en RRF cuando el pasaje relevante ya era primero en E5 (`0005` de 12 a 6; `0386` de 2 a 1 en RRF y de 4 a 3 en final) o elimina un competidor del top 50 (`0105` sube de 2 a 1 en final), pero expulsa del top 50 cinco pasajes relevantes que solo aportaba BM25 (`0226` cae de 7 a 64 y pierde el primer puesto final; `0341` pasa de 37 a fuera del top 100) e introduce competidores semánticos que desplazan al relevante en la reordenación (`0209` cae de 9 a 14 en final; `0208` pasa de 9 a 11; `0082` queda fuera en ambas variantes). Por mayor cobertura y mejor calidad final, se conserva RRF 1:1 como referencia para el experimento 3.
+
 [Comparación de calidad y tiempos](experimento2.py) y [medición pareada de latencia](medir_experimento2.py). Los scripts se ejecutan desde la carpeta de la práctica con el corpus, los rankings de referencia y el modelo local, que quedan fuera del repositorio.
 
 ## Profundidad del reranking
