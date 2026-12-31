@@ -15,11 +15,11 @@ En una publicación mixta manda la acción que se pide. Un fallo que motiva un d
 
 ## Validación de la regla
 
-La regla asigna una clase si hay exactamente una etiqueta de intención entre `bug`, `feature-request`, `support` y `discussion`. En la referencia cubrió 45 de 50 publicaciones. Coincidió en 40 de los 45 casos pareados y obtuvo una kappa de Cohen de 0,8511. Las cinco abstenciones se debieron a conflictos. La [matriz y los recuentos](acuerdo.json) incluyen tres preguntas de ayuda que el sitio etiquetó como debate.
+La regla asigna una clase si hay exactamente una etiqueta de intención entre `bug`, `feature-request`, `support` y `discussion`. En la referencia cubrió 45 de 50 publicaciones (90 %). Coincidió en 41 de los 45 casos pareados (91,11 %) y obtuvo una kappa de Cohen de 0,8805. Las cinco abstenciones se debieron a conflictos. La [matriz y los recuentos](acuerdo.json) incluyen tres preguntas de ayuda que el sitio etiquetó como debate.
 
 El [programa](evaluar_regla.py) recibe, en un JSONL local, `id`, `etiqueta_referencia` y `etiquetas_fuente`. Para reproducir la evaluación, pasa el archivo y el SHA-256 fijado al congelarlo.
 
 ```sh
-checksum=$(cut -d' ' -f1 referencia.sha256)
+checksum=30a100c49700a846ba8c1bdadfc0e7bfa3e189953ad4a1df9febadf1a9a0fa57
 python3 evaluar_regla.py referencia.jsonl --sha256 "$checksum"
 ```
