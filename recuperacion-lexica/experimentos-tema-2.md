@@ -50,4 +50,16 @@ El análisis de ocho consultas explica este comportamiento: duplicar el peso de 
 
 Reordenar 25 candidatos reducirá el tiempo de reranking y perderá como máximo 0,01 de nDCG@10 medio respecto al top 50.
 
-**Metodología.** Comparar con el reranking de referencia (top 50, 25.000 pares, 1076,94 s de reranking en esta ejecución). Fijar RRF, el cross-encoder, la longitud máxima y el tamaño de lote. Reordenar solo los primeros 25 y conservar el orden RRF a partir del 26.º. Medir los pares puntuados, el tiempo total de tokenización y puntuación y la latencia adicional por consulta tras cargar el modelo. Comprobar si baja el tiempo y si el nDCG@10 queda al menos en 0,8772 (calcular el umbral con la referencia sin redondear). Recall@50 debe conservarse porque las dos versiones mantienen el mismo conjunto de candidatos del top 50.
+**Metodología.** Mantuvimos RRF 1:1, el mismo cross-encoder, el truncado a 512 tokens y el tamaño de lote de 32 pares. En la variante top 25 solo reordenamos los primeros 25 candidatos y conservamos el orden y las puntuaciones de RRF desde el puesto 26. Medimos el tiempo de tokenización y puntuación con dos hilos de CPU. También medimos las dos profundidades en 20 consultas prefijadas, alternando el orden, con el modelo ya cargado y sin reutilizar puntuaciones.
+
+**Resultado.** El top 25 cumplió el umbral de 0,8772, calculado a partir del nDCG@10 de referencia sin redondear. El nDCG@10 subió 0,0011 y el MRR@10 subió 0,0018. Las tres variantes conservaron el mismo conjunto de candidatos del top 50 para cada consulta. De los 489 pasajes relevantes recuperados en ese conjunto, 484 ya estaban en el top 25 de RRF y los otros cinco conservaron su puesto entre el 26 y el 50.
+
+| 500 consultas | nDCG@10 | MRR@10 | Recall@50 |
+|---|---:|---:|---:|
+| RRF 1:1 | 0,7639 | 0,7202 | 0,9780 |
+| Final top 50 | 0,8872 | 0,8634 | 0,9780 |
+| Final top 25 | 0,8883 | 0,8652 | 0,9780 |
+
+El número de pares puntuados se redujo a la mitad, de 25.000 a 12.500. En ejecuciones separadas por bloques de diez consultas, el tiempo total pasó de 1.076,94 a 633,04 s. La muestra pareada cronometró consultas individuales alternando el orden de las variantes en la misma sesión. La mediana por variante pasó de 5,4139 a 2,4545 s. La mediana de la diferencia por consulta fue de −2,4739 s y la del ahorro porcentual fue del 48,88 %.
+
+[Comparación de calidad y tiempos](experimento3.py) y [medición pareada de latencia](medir_experimento3.py). Los scripts usan el corpus, los rankings de referencia y el modelo local.
