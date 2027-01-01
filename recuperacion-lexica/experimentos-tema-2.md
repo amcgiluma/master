@@ -63,3 +63,5 @@ Reordenar 25 candidatos reducirá el tiempo de reranking y perderá como máximo
 El número de pares puntuados se redujo a la mitad, de 25.000 a 12.500. En ejecuciones separadas por bloques de diez consultas, el tiempo total pasó de 1.076,94 a 633,04 s. La muestra pareada cronometró consultas individuales alternando el orden de las variantes en la misma sesión. La mediana por variante pasó de 5,4139 a 2,4545 s. La mediana de la diferencia por consulta fue de −2,4739 s y la del ahorro porcentual fue del 48,88 %.
 
 [Comparación de calidad y tiempos](experimento3.py) y [medición pareada de latencia](medir_experimento3.py). Los scripts usan el corpus, los rankings de referencia y el modelo local.
+
+En las 500 consultas, el top 25 deja 403 relevantes en el primer puesto frente a 402 con top 50. En el top 10 entran tres y salen cuatro. Cinco pasajes relevantes conservan sus puestos entre el 26 y el 50 de RRF, aunque con top 50 subían a los primeros 25. Los casos del Beşiktaş y del árabe marroquí ilustran los dos efectos de reducir la profundidad. Con la calidad media y la cobertura observadas, se adopta top 25 sobre RRF 1:1.
